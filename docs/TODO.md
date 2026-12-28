@@ -3630,7 +3630,9 @@ Still open, by the files each would add:
 - [ ] **Object regions (dungeons) and far-sent objects.** The READ window is the field's
       (`CRgnTerrain`'s 6 x 6 blocks). The `CMsgBlockObject` blocks of `CRgnObject` regions and any
       object sent from farther (uniques, structures) were not read.
-- [ ] **Players and ground items still use the zone-wide window** (round 664 review, L2).
+- [x] **Players and ground items still use the zone-wide window** (round 664 review, L2).
+      Built since: players got the block view in round 737 (`world.ViewRadius`, `byCell`) and ground
+      items theirs in round 1008 (`session/groundaoi.go`).
       Retail's block insert (slot 2, 0x534340) handles every object kind, so its players and
       ground items use the same 3 x 3 blocks as monsters. Ours still send them zone-wide
       (`othersInZoneLocked` in server/internal/world/world.go:154, `EntitiesInZone` in
